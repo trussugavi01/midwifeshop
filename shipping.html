@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Information - MidwifePlus Shop</title>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="support-pages.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                    <span class="brand-name">MidwifePlus Shop</span>
+                </a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#products" class="nav-link">Products</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Shipping Information</h1>
+            <p class="page-subtitle">Everything you need to know about our delivery options.</p>
+        </div>
+    </section>
+
+    <!-- Shipping Content -->
+    <section class="support-content">
+        <div class="container">
+            <!-- Shipping Options -->
+            <div class="shipping-options">
+                <h2 class="section-heading">Delivery Options</h2>
+                <div class="options-grid">
+                    <div class="option-card">
+                        <div class="option-icon">
+                            <i data-feather="package"></i>
+                        </div>
+                        <h3>Standard Delivery</h3>
+                        <p class="option-price">£4.99</p>
+                        <p class="option-time">3-5 Business Days</p>
+                        <ul class="option-features">
+                            <li><i data-feather="check"></i> Tracked delivery</li>
+                            <li><i data-feather="check"></i> Safe packaging</li>
+                            <li><i data-feather="check"></i> Email notifications</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="option-card featured">
+                        <div class="option-badge">Most Popular</div>
+                        <div class="option-icon">
+                            <i data-feather="truck"></i>
+                        </div>
+                        <h3>Express Delivery</h3>
+                        <p class="option-price">£7.99</p>
+                        <p class="option-time">1-2 Business Days</p>
+                        <ul class="option-features">
+                            <li><i data-feather="check"></i> Priority handling</li>
+                            <li><i data-feather="check"></i> Live tracking</li>
+                            <li><i data-feather="check"></i> SMS updates</li>
+                            <li><i data-feather="check"></i> Delivery guarantee</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="option-card">
+                        <div class="option-icon">
+                            <i data-feather="zap"></i>
+                        </div>
+                        <h3>Same Day Delivery</h3>
+                        <p class="option-price">£12.99</p>
+                        <p class="option-time">Same Day (Order by 12pm)</p>
+                        <ul class="option-features">
+                            <li><i data-feather="check"></i> Select areas only</li>
+                            <li><i data-feather="check"></i> Real-time tracking</li>
+                            <li><i data-feather="check"></i> Flexible time slots</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Free Shipping Banner -->
+            <div class="free-shipping-banner">
+                <i data-feather="gift"></i>
+                <div>
+                    <h3>Free Standard Shipping</h3>
+                    <p>On all orders over £50. No code needed!</p>
+                </div>
+            </div>
+
+            <!-- Shipping Info Sections -->
+            <div class="info-sections">
+                <div class="info-section">
+                    <h2><i data-feather="map-pin"></i> Delivery Areas</h2>
+                    <p>We currently deliver to all addresses within the United Kingdom, including:</p>
+                    <ul>
+                        <li>England, Scotland, Wales, and Northern Ireland</li>
+                        <li>Channel Islands and Isle of Man (additional charges may apply)</li>
+                        <li>BFPO addresses</li>
+                    </ul>
+                    <p>For international shipping inquiries, please <a href="contact.html">contact us</a>.</p>
+                </div>
+
+                <div class="info-section">
+                    <h2><i data-feather="clock"></i> Processing Time</h2>
+                    <p>Orders are typically processed within 1-2 business days. During peak periods (holidays, sales), processing may take an additional 1-2 days.</p>
+                    <ul>
+                        <li><strong>Orders placed before 2pm:</strong> Dispatched same day (Mon-Fri)</li>
+                        <li><strong>Orders placed after 2pm:</strong> Dispatched next business day</li>
+                        <li><strong>Weekend orders:</strong> Processed on Monday</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h2><i data-feather="search"></i> Order Tracking</h2>
+                    <p>Stay updated on your delivery:</p>
+                    <ol>
+                        <li>Once shipped, you'll receive a confirmation email with tracking number</li>
+                        <li>Click the tracking link or enter the number on the carrier's website</li>
+                        <li>Log into your MidwifePlus Shop account to view order status anytime</li>
+                    </ol>
+                </div>
+
+                <div class="info-section">
+                    <h2><i data-feather="home"></i> Delivery Instructions</h2>
+                    <p>Help us deliver to you successfully:</p>
+                    <ul>
+                        <li>Provide a safe place for packages if you're not home</li>
+                        <li>Add delivery notes during checkout (gate codes, landmarks, etc.)</li>
+                        <li>Ensure your phone number is correct for courier contact</li>
+                        <li>Someone over 18 may need to sign for certain items</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h2><i data-feather="alert-circle"></i> Delivery Issues</h2>
+                    <p>If you experience any problems:</p>
+                    <ul>
+                        <li><strong>Damaged package:</strong> Take photos and contact us within 48 hours</li>
+                        <li><strong>Missing items:</strong> Check your email for partial shipment notices</li>
+                        <li><strong>Delayed delivery:</strong> Track your order first, then contact support</li>
+                        <li><strong>Wrong address:</strong> Contact us immediately if order hasn't shipped</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact CTA -->
+            <div class="faq-contact-cta">
+                <h3>Questions about your delivery?</h3>
+                <p>Our support team is ready to help with any shipping concerns.</p>
+                <a href="contact.html" class="btn btn-primary">
+                    <i data-feather="message-circle"></i>
+                    Contact Support
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                        <span class="footer-brand-name">MidwifePlus Shop</span>
+                    </div>
+                    <p class="footer-description">Gentle care delivered to your home. Supporting families through every step of their journey.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#products" class="footer-link">Baby Care</a></li>
+                        <li><a href="index.html#products" class="footer-link">Maternal Care</a></li>
+                        <li><a href="index.html#products" class="footer-link">Care Packages</a></li>
+                        <li><a href="index.html#products" class="footer-link">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+                        <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                        <li><a href="shipping.html" class="footer-link">Shipping Info</a></li>
+                        <li><a href="returns.html" class="footer-link">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MidwifePlus Shop. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i data-feather="facebook"></i></a>
+                    <a href="#" class="social-link"><i data-feather="instagram"></i></a>
+                    <a href="#" class="social-link"><i data-feather="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="nav-auth.js"></script>
+    <script src="mobile-menu.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>

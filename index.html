@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MidwifePlus Shop - Gentle Care Delivered to Your Home</title>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                <span class="brand-name">MidwifePlus Shop</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-icon-btn" onclick="toggleCart()" title="Shopping Cart">
+                    <i data-feather="shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="nav-icon-btn" id="userMenuBtn" onclick="toggleUserMenu()" title="Account">
+                    <i data-feather="user"></i>
+                </button>
+                <button class="btn btn-primary" onclick="scrollToProducts()">Shop Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider Section -->
+    <section class="hero-slider" id="home">
+        <div class="slider-container">
+            <!-- Slides -->
+            <div class="slides">
+                <!-- Slide 1 -->
+                <div class="slide active" style="background: linear-gradient(135deg, #fef9f3 0%, #fdf2e9 100%);">
+                    <div class="container">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <h1 class="slide-title">Premium Products for Mums & Babies</h1>
+                                <p class="slide-subtitle">Shop our curated collection of safe, gentle, and trusted products for expecting mothers, nursing mums, and newborns.</p>
+                                <div class="slide-buttons">
+                                    <button class="btn btn-primary" onclick="scrollToProducts()">Shop Products</button>
+                                    <button class="btn btn-secondary" onclick="document.getElementById('how-it-works').scrollIntoView({ behavior: 'smooth' })">Learn More</button>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <div class="slide-icon-wrapper">
+                                    <i data-feather="heart" class="slide-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="slide" style="background: linear-gradient(135deg, #f0f9f4 0%, #e8f5ed 100%);">
+                    <div class="container">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <h1 class="slide-title">Gentle Baby Care Essentials</h1>
+                                <p class="slide-subtitle">Discover nappies, wipes, skincare, and bath products made with gentle, natural ingredients for your baby's delicate skin.</p>
+                                <div class="slide-buttons">
+                                    <button class="btn btn-primary" onclick="scrollToProducts()">Shop Baby Care</button>
+                                    <button class="btn btn-secondary" onclick="document.getElementById('categories').scrollIntoView({ behavior: 'smooth' })">View Categories</button>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <div class="slide-icon-wrapper" style="background: linear-gradient(135deg, #a8e6cf 0%, #88d4ab 100%);">
+                                    <i data-feather="smile" class="slide-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="slide" style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);">
+                    <div class="container">
+                        <div class="slide-content">
+                            <div class="slide-text">
+                                <h1 class="slide-title">Nursing & Maternity Products</h1>
+                                <p class="slide-subtitle">From breast pumps and nursing bras to maternity wear and belly care — everything you need for pregnancy and beyond.</p>
+                                <div class="slide-buttons">
+                                    <button class="btn btn-primary" onclick="scrollToProducts()">Shop Maternal Care</button>
+                                    <button class="btn btn-secondary" onclick="document.getElementById('featured').scrollIntoView({ behavior: 'smooth' })">Featured Products</button>
+                                </div>
+                            </div>
+                            <div class="slide-image">
+                                <div class="slide-icon-wrapper" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);">
+                                    <i data-feather="sun" class="slide-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slider Navigation -->
+            <div class="slider-nav">
+                <button class="slider-arrow prev" onclick="changeSlide(-1)" aria-label="Previous slide">
+                    <i data-feather="chevron-left"></i>
+                </button>
+                <button class="slider-arrow next" onclick="changeSlide(1)" aria-label="Next slide">
+                    <i data-feather="chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Slider Dots -->
+            <div class="slider-dots">
+                <button class="dot active" onclick="goToSlide(0)" aria-label="Go to slide 1"></button>
+                <button class="dot" onclick="goToSlide(1)" aria-label="Go to slide 2"></button>
+                <button class="dot" onclick="goToSlide(2)" aria-label="Go to slide 3"></button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Product Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-image">
+                        <i data-feather="baby" class="category-icon"></i>
+                    </div>
+                    <h3 class="category-title">Baby Care</h3>
+                    <p class="category-text">Essential products for your little one's comfort and care.</p>
+                    <button class="btn btn-outline" onclick="filterByCategory('baby-care')">Shop Baby Care</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-image">
+                        <i data-feather="heart" class="category-icon"></i>
+                    </div>
+                    <h3 class="category-title">Maternal Care</h3>
+                    <p class="category-text">Supporting mothers through pregnancy and postpartum recovery.</p>
+                    <button class="btn btn-outline" onclick="filterByCategory('maternal-care')">Shop Maternal</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-image">
+                        <i data-feather="package" class="category-icon"></i>
+                    </div>
+                    <h3 class="category-title">Care Packages</h3>
+                    <p class="category-text">Curated bundles designed for different stages of your journey.</p>
+                    <button class="btn btn-outline" onclick="filterByCategory('care-packages')">View Packages</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products" id="products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products loaded dynamically -->
+                <div class="products-loading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading products...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Browse & Choose</h3>
+                    <p class="step-text">Explore our carefully curated products and services designed for your needs.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Personalized Care</h3>
+                    <p class="step-text">Connect with our certified midwives for personalized guidance and support.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Home Delivery</h3>
+                    <p class="step-text">Receive your products and services in the comfort of your own home.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Reviews -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Families Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">"The New Mom Care Kit was absolutely perfect! Every item was thoughtfully selected and helped me so much during my recovery. Worth every penny!"</p>
+                        <div class="testimonial-author">
+                            <strong>Sarah M.</strong>
+                            <span>Verified Buyer - New Mom Care Kit</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">"I ordered the Baby Essentials Bundle for my newborn and I'm amazed by the quality. Everything arrived beautifully packaged and the products are gentle on baby's skin."</p>
+                        <div class="testimonial-author">
+                            <strong>Emma L.</strong>
+                            <span>Verified Buyer - Baby Essentials Bundle</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">"The Comfort & Wellness Set exceeded my expectations. The natural products really helped me relax and feel pampered. Fast delivery too - highly recommend!"</p>
+                        <div class="testimonial-author">
+                            <strong>Lisa K.</strong>
+                            <span>Verified Buyer - Comfort & Wellness Set</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                        <span class="footer-brand-name">MidwifePlus Shop</span>
+                    </div>
+                    <p class="footer-description">Gentle care delivered to your home. Supporting families through every step of their journey.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Baby Care</a></li>
+                        <li><a href="#" class="footer-link">Maternal Care</a></li>
+                        <li><a href="#" class="footer-link">Care Packages</a></li>
+                        <li><a href="#" class="footer-link">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+                        <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                        <li><a href="shipping.html" class="footer-link">Shipping Info</a></li>
+                        <li><a href="returns.html" class="footer-link">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MidwifePlus Shop. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i data-feather="facebook"></i></a>
+                    <a href="#" class="social-link"><i data-feather="instagram"></i></a>
+                    <a href="#" class="social-link"><i data-feather="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-btn" onclick="toggleCart()">
+                <i data-feather="x"></i>
+            </button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <div class="empty-cart">
+                <i data-feather="shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <button class="btn btn-primary" onclick="scrollToProducts(); toggleCart();">Start Shopping</button>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total: £<span id="cartTotal">0.00</span></span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="goToCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- User Menu Dropdown -->
+    <div id="userMenu" class="user-menu">
+        <div class="user-menu-content">
+            <div class="user-menu-header">
+                <i data-feather="user"></i>
+                <span>My Account</span>
+            </div>
+            <div class="user-menu-items">
+                <a href="login.html" class="user-menu-item">
+                    <i data-feather="log-in"></i>
+                    <span>Login</span>
+                </a>
+                <a href="register.html" class="user-menu-item">
+                    <i data-feather="user-plus"></i>
+                    <span>Register</span>
+                </a>
+                <a href="profile.html" class="user-menu-item">
+                    <i data-feather="user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="orders.html" class="user-menu-item">
+                    <i data-feather="package"></i>
+                    <span>My Orders</span>
+                </a>
+                <div class="user-menu-divider"></div>
+                <a href="admin-login.html" class="user-menu-item">
+                    <i data-feather="shield"></i>
+                    <span>Admin Login</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Cart and user functionality
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartBadge();
+            displayCart();
+            loadProducts();
+            
+            // User menu elements are handled by onclick handlers
+            
+            // Make functions globally accessible
+            window.toggleUserMenu = toggleUserMenu;
+            window.toggleCart = toggleCart;
+            window.scrollToProducts = scrollToProducts;
+            window.viewProduct = viewProduct;
+            window.addProductToCart = addProductToCart;
+            window.filterByCategory = filterByCategory;
+            window.showAllProducts = showAllProducts;
+            
+        });
+        
+        // Load products from API with cache busting
+        async function loadProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            const cacheBuster = new Date().getTime();
+            
+            try {
+                const response = await fetch(`api/products.php?action=featured&limit=8&_=${cacheBuster}`);
+                const data = await response.json();
+                
+                if (data.success && data.products.length > 0) {
+                    productsGrid.innerHTML = data.products.map(product => createProductCard(product)).join('');
+                    feather.replace();
+                } else {
+                    productsGrid.innerHTML = `
+                        <div class="no-products">
+                            <i data-feather="package"></i>
+                            <p>No products available yet. Check back soon!</p>
+                        </div>
+                    `;
+                    feather.replace();
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+                productsGrid.innerHTML = `
+                    <div class="products-error">
+                        <i data-feather="alert-circle"></i>
+                        <p>Unable to load products. Please refresh the page.</p>
+                    </div>
+                `;
+                feather.replace();
+            }
+        }
+        
+        // Create product card HTML
+        function createProductCard(product) {
+            const imageUrl = product.image_url || '';
+            const hasImage = imageUrl && imageUrl.length > 0 && !imageUrl.includes('/images/');
+            const categorySlug = product.category_slug || 'other';
+            const price = parseFloat(product.price).toFixed(2);
+            const comparePrice = product.compare_price ? parseFloat(product.compare_price).toFixed(2) : null;
+            const description = product.short_description || product.description || '';
+            const truncatedDesc = description.length > 80 ? description.substring(0, 80) + '...' : description;
+            
+            const categoryIcons = {
+                'maternal-care': 'heart',
+                'baby-care': 'smile',
+                'care-packages': 'gift',
+                'other': 'package'
+            };
+            const icon = categoryIcons[categorySlug] || 'package';
+            
+            return `
+                <div class="product-card" data-category="${categorySlug}" data-product-id="${product.id}">
+                    <div class="product-image">
+                        ${hasImage ? 
+                            `<img src="${imageUrl}" alt="${product.name}" loading="lazy">` :
+                            `<div class="product-placeholder">
+                                <i data-feather="${icon}" class="product-icon"></i>
+                            </div>`
+                        }
+                        ${comparePrice ? '<span class="product-badge">Sale</span>' : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${truncatedDesc}</p>
+                        <div class="product-price">
+                            £${price}
+                            ${comparePrice ? `<span class="compare-price">£${comparePrice}</span>` : ''}
+                        </div>
+                        <div class="product-buttons">
+                            <button class="btn btn-primary btn-small" onclick="addProductToCart('${product.id}', '${product.name.replace(/'/g, "\\'")}', ${price}, '${imageUrl}')">Add to Cart</button>
+                            <button class="btn btn-outline btn-small" onclick="viewProduct('${product.slug || product.id}')">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Cart functions
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartOverlay = document.getElementById('cartOverlay');
+            
+            cartSidebar.classList.toggle('active');
+            cartOverlay.classList.toggle('active');
+            document.body.style.overflow = cartSidebar.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        function displayCart() {
+            const cartContent = document.getElementById('cartContent');
+            const cartFooter = document.getElementById('cartFooter');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <i data-feather="shopping-bag"></i>
+                        <p>Your cart is empty</p>
+                        <button class="btn btn-primary" onclick="scrollToProducts(); toggleCart();">Start Shopping</button>
+                    </div>
+                `;
+                cartFooter.style.display = 'none';
+            } else {
+                cartContent.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.title}" class="cart-item-image">
+                        <div class="cart-item-info">
+                            <h4>${item.title}</h4>
+                            <p class="cart-item-price">£${item.price.toFixed(2)}</p>
+                            <div class="cart-item-quantity">
+                                <button onclick="updateCartQuantity('${item.id}', -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button onclick="updateCartQuantity('${item.id}', 1)">+</button>
+                            </div>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart('${item.id}')">
+                            <i data-feather="x"></i>
+                        </button>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = total.toFixed(2);
+                cartFooter.style.display = 'block';
+            }
+            
+            feather.replace();
+        }
+        
+        function updateCartQuantity(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    displayCart();
+                    updateCartBadge();
+                }
+            }
+        }
+        
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+            updateCartBadge();
+        }
+        
+        function updateCartBadge() {
+            const cartBadge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartBadge.textContent = totalItems;
+            cartBadge.style.display = totalItems > 0 ? 'block' : 'none';
+        }
+        
+        function goToCheckout() {
+            if (cart.length > 0) {
+                window.location.href = 'checkout.html';
+            }
+        }
+        
+        // User menu functions
+        function toggleUserMenu() {
+            const userMenu = document.getElementById('userMenu');
+            if (userMenu) {
+                userMenu.classList.toggle('active');
+            }
+        }
+        
+        // Navigation functions
+        function scrollToProducts() {
+            const productsSection = document.getElementById('products');
+            if (productsSection) {
+                productsSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Filter products by category
+        function filterByCategory(category) {
+            // Get all product cards
+            const productCards = document.querySelectorAll('.product-card');
+            
+            // Filter products based on category
+            let visibleCount = 0;
+            productCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (cardCategory === category) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Update section title to show filtered category
+            const sectionTitle = document.querySelector('#products .section-title');
+            const categoryName = category.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase());
+            sectionTitle.textContent = categoryName;
+            
+            // Add a "Show All" button if it doesn't exist
+            let showAllBtn = document.getElementById('showAllBtn');
+            if (!showAllBtn) {
+                showAllBtn = document.createElement('button');
+                showAllBtn.id = 'showAllBtn';
+                showAllBtn.className = 'btn btn-outline btn-small';
+                showAllBtn.textContent = 'Show All Products';
+                showAllBtn.onclick = showAllProducts;
+                showAllBtn.style.marginLeft = '1rem';
+                sectionTitle.parentElement.appendChild(showAllBtn);
+            }
+            showAllBtn.style.display = 'inline-block';
+            
+            // Scroll to products section
+            scrollToProducts();
+            
+            // Show notification
+            showNotification(`Showing ${visibleCount} ${categoryName} product${visibleCount !== 1 ? 's' : ''}`, 'info');
+        }
+        
+        // Show all products
+        function showAllProducts() {
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach(card => {
+                card.style.display = 'block';
+            });
+            
+            // Reset section title
+            const sectionTitle = document.querySelector('#products .section-title');
+            sectionTitle.textContent = 'Featured Products';
+            
+            // Hide show all button
+            const showAllBtn = document.getElementById('showAllBtn');
+            if (showAllBtn) {
+                showAllBtn.style.display = 'none';
+            }
+            
+            showNotification('Showing all products', 'info');
+        }
+        
+        // Product navigation
+        function viewProduct(productId) {
+            window.location.href = `product-details.html?id=${productId}`;
+        }
+        
+        // Add product to cart from main page
+        function addProductToCart(productId, title, price, image) {
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    title: title,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            displayCart();
+            
+            // Show notification
+            showNotification(`Added ${title} to cart`, 'success');
+            
+            // Briefly show cart
+            toggleCart();
+            setTimeout(() => {
+                if (document.getElementById('cartSidebar').classList.contains('active')) {
+                    setTimeout(() => toggleCart(), 2000);
+                }
+            }, 100);
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()">
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            feather.replace();
+            
+            // Auto-remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+        
+        // Close menus when clicking outside
+        document.addEventListener('click', function(e) {
+            const userMenu = document.getElementById('userMenu');
+            if (userMenu && !userMenu.contains(e.target) && !e.target.closest('[onclick="toggleUserMenu()"]')) {
+                userMenu.classList.remove('active');
+            }
+        });
+        
+        // Hero Slider Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+        let slideInterval;
+        let isTransitioning = false;
+        
+        // Initialize slider
+        function initSlider() {
+            if (slides.length === 0) return;
+            
+            // Start auto-play
+            startAutoPlay();
+            
+            // Pause on hover
+            const sliderContainer = document.querySelector('.slider-container');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', stopAutoPlay);
+                sliderContainer.addEventListener('mouseleave', startAutoPlay);
+            }
+            
+            // Touch support for mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            const heroSlider = document.querySelector('.hero-slider');
+            if (heroSlider) {
+                heroSlider.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                
+                heroSlider.addEventListener('touchend', (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    handleSwipe();
+                }, { passive: true });
+            }
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+                
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        changeSlide(1); // Swipe left - next slide
+                    } else {
+                        changeSlide(-1); // Swipe right - prev slide
+                    }
+                }
+            }
+        }
+        
+        // Go to specific slide
+        function goToSlide(index) {
+            if (isTransitioning || index === currentSlide) return;
+            isTransitioning = true;
+            
+            // Remove active class from current slide and dot
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            // Update current slide index
+            currentSlide = index;
+            
+            // Handle wrap-around
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            
+            // Add active class to new slide and dot
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+            
+            // Re-initialize feather icons for new slide
+            feather.replace();
+            
+            // Reset transition lock
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 800);
+        }
+        
+        // Change slide by direction (-1 or 1)
+        function changeSlide(direction) {
+            goToSlide(currentSlide + direction);
+        }
+        
+        // Auto-play functions
+        function startAutoPlay() {
+            stopAutoPlay();
+            slideInterval = setInterval(() => {
+                changeSlide(1);
+            }, 5000); // Change slide every 5 seconds
+        }
+        
+        function stopAutoPlay() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+        
+        // Initialize slider on DOM load
+        document.addEventListener('DOMContentLoaded', initSlider);
+    </script>
+    <script src="nav-auth.js"></script>
+</body>
+</html>

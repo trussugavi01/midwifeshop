@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MidwifePlus Shop</title>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+    <!-- Admin Navigation -->
+    <nav class="admin-navbar">
+        <div class="admin-nav-content">
+            <div class="nav-brand">
+                <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                <span class="brand-name">MidwifePlus Shop Admin</span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-primary btn-small" onclick="viewWebsite()" title="View Website">
+                    <i data-feather="external-link"></i>
+                    <span>View Website</span>
+                </button>
+                <button class="nav-icon-btn" onclick="toggleNotifications()">
+                    <i data-feather="bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="admin-user">
+                    <span class="admin-name">Admin User</span>
+                    <button class="btn btn-outline btn-small" onclick="showLogoutModal()">
+                        <i data-feather="log-out"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Layout -->
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="showSection('dashboard')">
+                    <i data-feather="home"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" onclick="showSection('products')">
+                    <i data-feather="package"></i>
+                    <span>Products</span>
+                </button>
+                <button class="nav-item" onclick="showSection('categories')">
+                    <i data-feather="folder"></i>
+                    <span>Categories</span>
+                </button>
+                <button class="nav-item" onclick="showSection('orders')">
+                    <i data-feather="shopping-bag"></i>
+                    <span>Orders</span>
+                </button>
+                <button class="nav-item" onclick="showSection('customers')">
+                    <i data-feather="users"></i>
+                    <span>Customers</span>
+                </button>
+                <button class="nav-item" onclick="showSection('analytics')">
+                    <i data-feather="bar-chart-2"></i>
+                    <span>Analytics</span>
+                </button>
+                <button class="nav-item" onclick="showSection('settings')">
+                    <i data-feather="settings"></i>
+                    <span>Settings</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="admin-section active">
+                <div class="section-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back! Here's what's happening with your store.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-feather="shopping-bag"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Orders</h3>
+                            <p class="stat-number" id="totalOrders">0</p>
+                            <span class="stat-change positive">+12% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-feather="pound-sterling"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Revenue</h3>
+                            <p class="stat-number" id="totalRevenue">£0</p>
+                            <span class="stat-change positive">+8% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-feather="users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Customers</h3>
+                            <p class="stat-number" id="totalCustomers">0</p>
+                            <span class="stat-change positive">+15% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-feather="package"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Products</h3>
+                            <p class="stat-number" id="totalProducts">12</p>
+                            <span class="stat-change neutral">No change</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Sales Overview</h3>
+                        <div class="chart-container">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Top Products</h3>
+                        <div class="chart-container">
+                            <canvas id="productsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="recentActivity">
+                        <!-- Activity items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products" class="admin-section">
+                <div class="section-header">
+                    <h1>Product Management</h1>
+                    <button class="btn btn-primary" onclick="addNewProduct()">
+                        <i data-feather="plus"></i>
+                        Add New Product
+                    </button>
+                </div>
+
+                <div class="products-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <div class="product-image">
+                                            <i data-feather="gift"></i>
+                                        </div>
+                                        <div class="product-info">
+                                            <strong>New Mom Care Kit</strong>
+                                            <span>Essential postpartum care products</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Maternal Care</td>
+                                <td>£89.99</td>
+                                <td>25</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" onclick="editProduct(1)">
+                                            <i data-feather="edit"></i>
+                                        </button>
+                                        <button class="btn-icon" onclick="deleteProduct(1)">
+                                            <i data-feather="trash-2"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="product-cell">
+                                        <div class="product-image">
+                                            <i data-feather="star"></i>
+                                        </div>
+                                        <div class="product-info">
+                                            <strong>Baby Essentials Bundle</strong>
+                                            <span>Complete baby care starter kit</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Baby Care</td>
+                                <td>£65.99</td>
+                                <td>18</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-icon" onclick="editProduct(2)">
+                                            <i data-feather="edit"></i>
+                                        </button>
+                                        <button class="btn-icon" onclick="deleteProduct(2)">
+                                            <i data-feather="trash-2"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div id="categories" class="admin-section">
+                <div class="section-header">
+                    <h1>Category Management</h1>
+                    <button class="btn btn-primary" onclick="addNewCategory()">
+                        <i data-feather="plus"></i>
+                        Add New Category
+                    </button>
+                </div>
+
+                <div class="categories-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Products</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categoriesTableBody">
+                            <!-- Categories will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders" class="admin-section">
+                <div class="section-header">
+                    <h1>Order Management</h1>
+                    <div class="order-filters">
+                        <select class="form-select" onchange="filterOrders(this.value)">
+                            <option value="all">All Orders</option>
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="orders-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Customers Section -->
+            <div id="customers" class="admin-section">
+                <div class="section-header">
+                    <h1>Customer Management</h1>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search customers..." class="form-input" oninput="admin.searchCustomers(this.value)">
+                        <i data-feather="search"></i>
+                    </div>
+                </div>
+
+                <div class="customers-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Email</th>
+                                <th>Orders</th>
+                                <th>Total Spent</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <!-- Customers will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics" class="admin-section">
+                <div class="section-header">
+                    <h1>Analytics & Reports</h1>
+                    <div class="date-range">
+                        <input type="date" class="form-input" id="startDate">
+                        <span>to</span>
+                        <input type="date" class="form-input" id="endDate">
+                        <button class="btn btn-outline">Apply</button>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Revenue Trends</h3>
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Customer Growth</h3>
+                        <div class="chart-container">
+                            <canvas id="customerChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Product Performance</h3>
+                        <div class="performance-list" id="productPerformance">
+                            <!-- Performance data will be populated -->
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Geographic Distribution</h3>
+                        <div class="geo-list" id="geoDistribution">
+                            <!-- Geographic data will be populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="admin-section">
+                <div class="section-header">
+                    <h1>Store Settings</h1>
+                    <p>Manage your store configuration and preferences</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>General Settings</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label class="form-label">Store Name</label>
+                                <input type="text" class="form-input" value="MidwifePlus Shop">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Store Email</label>
+                                <input type="email" class="form-input" value="hello@midwifeplus.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Currency</label>
+                                <select class="form-select">
+                                    <option value="GBP">British Pound (£)</option>
+                                    <option value="USD">US Dollar ($)</option>
+                                    <option value="EUR">Euro (€)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Shipping Settings</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label class="form-label">Free Shipping Threshold</label>
+                                <input type="number" class="form-input" value="50" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Standard Shipping Cost</label>
+                                <input type="number" class="form-input" value="4.99" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Express Shipping Cost</label>
+                                <input type="number" class="form-input" value="9.99" step="0.01">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Tax Settings</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label class="form-label">Default Tax Rate (%)</label>
+                                <input type="number" class="form-input" value="20" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    Include tax in product prices
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Notification Settings</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    Email notifications for new orders
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    SMS notifications for urgent orders
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox">
+                                    <span class="checkmark"></span>
+                                    Daily sales reports
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Product</h2>
+                <button class="close-btn" onclick="closeProductModal()">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <form id="productForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" id="productName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select id="productCategory" class="form-select" required>
+                            <option value="">Select Category</option>
+                            <option value="baby-care">Baby Care</option>
+                            <option value="maternal-care">Maternal Care</option>
+                            <option value="care-packages">Care Packages</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Price (£)</label>
+                        <input type="number" id="productPrice" class="form-input" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Stock Quantity</label>
+                        <input type="number" id="productStock" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="productDescription" class="form-textarea" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Product Image</label>
+                    <div class="image-upload-area" id="imageUploadArea">
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <i data-feather="upload-cloud"></i>
+                            <p>Drag & drop image here or <span class="upload-link">browse</span></p>
+                            <span class="upload-hint">JPG, PNG, GIF, WebP (max 5MB)</span>
+                        </div>
+                        <div class="upload-preview" id="uploadPreview" style="display: none;">
+                            <img id="previewImage" src="" alt="Preview">
+                            <button type="button" class="remove-image-btn" onclick="removeProductImage()">
+                                <i data-feather="x"></i>
+                            </button>
+                        </div>
+                        <div class="upload-progress" id="uploadProgress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">Uploading...</span>
+                        </div>
+                        <input type="file" id="productImage" accept="image/*" style="display: none;">
+                        <input type="hidden" id="productImageUrl" value="">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="categoryModalTitle">Add New Category</h2>
+                <button class="close-btn" onclick="closeCategoryModal()">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <form id="categoryForm" class="modal-form">
+                <div class="form-group">
+                    <label class="form-label">Category Name</label>
+                    <input type="text" id="categoryName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category Slug</label>
+                    <input type="text" id="categorySlug" class="form-input" placeholder="Auto-generated from name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="categoryDescription" class="form-textarea" rows="4" placeholder="Brief description of the category"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Sort Order</label>
+                        <input type="number" id="categorySortOrder" class="form-input" value="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select id="categoryStatus" class="form-select">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category Image</label>
+                    <div class="image-upload-zone" id="categoryImageDropZone">
+                        <div class="upload-placeholder" id="categoryUploadPlaceholder">
+                            <i data-feather="upload-cloud"></i>
+                            <p>Drag & drop an image here</p>
+                            <span>or click to browse</span>
+                            <small>Supports: JPG, PNG, GIF, WebP (Max 5MB)</small>
+                        </div>
+                        <div class="upload-preview" id="categoryImagePreview" style="display: none;">
+                            <img id="categoryPreviewImg" src="" alt="Preview">
+                            <button type="button" class="remove-image-btn" onclick="removeCategoryImage()">
+                                <i data-feather="x"></i>
+                            </button>
+                        </div>
+                        <input type="file" id="categoryImageFile" accept="image/*" style="display: none;">
+                        <input type="hidden" id="categoryImageUrl" value="">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="categoryFeatured">
+                        <span class="checkmark"></span>
+                        Featured Category
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeCategoryModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>Confirm Logout</h2>
+                <button class="close-btn" onclick="closeLogoutModal()">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 3rem; color: var(--brand-primary); margin-bottom: 1rem;">
+                        <i data-feather="log-out"></i>
+                    </div>
+                    <p style="margin-bottom: 1.5rem; color: var(--gray-600);">
+                        Are you sure you want to logout? You will need to login again to access the dashboard.
+                    </p>
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button class="btn btn-secondary" onclick="closeLogoutModal()">Cancel</button>
+                        <button class="btn btn-primary" onclick="confirmLogout()">
+                            <i data-feather="log-out"></i>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay" onclick="closeActiveModal()"></div>
+
+    <!-- JavaScript -->
+    <script src="admin.js"></script>
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+    </script>
+</body>
+</html>

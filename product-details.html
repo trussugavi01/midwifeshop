@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - MidwifePlus Shop</title>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="product-details.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                <span class="brand-name">MidwifePlus Shop</span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#products" class="nav-link">Products</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-icon-btn" onclick="toggleCart()" title="Shopping Cart">
+                    <i data-feather="shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="nav-icon-btn" onclick="toggleUserMenu()" title="Account">
+                    <i data-feather="user"></i>
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='index.html#products'">Shop Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-nav">
+                <a href="index.html" class="breadcrumb-link">Home</a>
+                <i data-feather="chevron-right"></i>
+                <a href="index.html#products" class="breadcrumb-link">Products</a>
+                <i data-feather="chevron-right"></i>
+                <span class="breadcrumb-current" id="productBreadcrumb">Product Details</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <section class="product-details">
+        <div class="container">
+            <div class="product-layout">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="mainProductImage" src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=600&h=600&fit=crop" alt="Product Image">
+                        <div class="image-badges">
+                            <span class="badge badge-new" id="newBadge" style="display: none;">New</span>
+                            <span class="badge badge-sale" id="saleBadge" style="display: none;">Sale</span>
+                        </div>
+                    </div>
+                    <div class="thumbnail-images">
+                        <img class="thumbnail active" src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=150&h=150&fit=crop" alt="Thumbnail 1" onclick="changeMainImage(this.src.replace('150', '600'))">
+                        <img class="thumbnail" src="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=150&h=150&fit=crop" alt="Thumbnail 2" onclick="changeMainImage(this.src.replace('150', '600'))">
+                        <img class="thumbnail" src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=150&h=150&fit=crop" alt="Thumbnail 3" onclick="changeMainImage(this.src.replace('150', '600'))">
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <div class="product-header">
+                        <h1 class="product-title" id="productTitle">New Mom Care Kit</h1>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i data-feather="star" class="star filled"></i>
+                                <i data-feather="star" class="star filled"></i>
+                                <i data-feather="star" class="star filled"></i>
+                                <i data-feather="star" class="star filled"></i>
+                                <i data-feather="star" class="star"></i>
+                            </div>
+                            <span class="rating-text">(4.2) • 127 reviews</span>
+                        </div>
+                    </div>
+
+                    <div class="product-pricing">
+                        <span class="current-price" id="currentPrice">£89.99</span>
+                        <span class="original-price" id="originalPrice" style="display: none;">£99.99</span>
+                        <span class="discount-badge" id="discountBadge" style="display: none;">10% OFF</span>
+                    </div>
+
+                    <div class="product-description">
+                        <p id="productDescription">
+                            A comprehensive care package designed specifically for new mothers. This thoughtfully curated kit includes everything you need for postpartum recovery and comfort, featuring premium organic products that are gentle on sensitive skin.
+                        </p>
+                    </div>
+
+                    <div class="product-features">
+                        <h3>What's Included:</h3>
+                        <ul id="productFeatures">
+                            <li><i data-feather="check"></i> Organic postpartum recovery balm</li>
+                            <li><i data-feather="check"></i> Soothing herbal tea blend</li>
+                            <li><i data-feather="check"></i> Comfortable nursing pads</li>
+                            <li><i data-feather="check"></i> Gentle cleansing wipes</li>
+                            <li><i data-feather="check"></i> Recovery guide booklet</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label class="option-label">Quantity:</label>
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="changeQuantity(-1)">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                                <button class="qty-btn" onclick="changeQuantity(1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-large" onclick="addToCart()">
+                            <i data-feather="shopping-bag"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="buyNow()">
+                            <i data-feather="zap"></i>
+                            <span>Buy Now</span>
+                        </button>
+                        <button class="btn-icon btn-wishlist" onclick="toggleWishlist()" title="Add to Wishlist">
+                            <i data-feather="heart" id="wishlistIcon"></i>
+                        </button>
+                    </div>
+
+                    <div class="product-info-tabs">
+                        <div class="tab-buttons">
+                            <button class="tab-btn active" onclick="showTab('details')">Details</button>
+                            <button class="tab-btn" onclick="showTab('shipping')">Shipping</button>
+                            <button class="tab-btn" onclick="showTab('reviews')">Reviews</button>
+                        </div>
+                        
+                        <div class="tab-content">
+                            <div id="details-tab" class="tab-pane active">
+                                <h4>Product Details</h4>
+                                <p>This premium care kit has been developed in collaboration with certified midwives and healthcare professionals. Each product is carefully selected for its quality, safety, and effectiveness during the postpartum period.</p>
+                                <ul>
+                                    <li><strong>Materials:</strong> 100% organic and natural ingredients</li>
+                                    <li><strong>Certification:</strong> Dermatologically tested</li>
+                                    <li><strong>Packaging:</strong> Eco-friendly and recyclable</li>
+                                    <li><strong>Shelf Life:</strong> 24 months from manufacture date</li>
+                                </ul>
+                            </div>
+                            
+                            <div id="shipping-tab" class="tab-pane">
+                                <h4>Shipping Information</h4>
+                                <div class="shipping-options">
+                                    <div class="shipping-option">
+                                        <i data-feather="truck"></i>
+                                        <div>
+                                            <strong>Standard Delivery</strong>
+                                            <p>3-5 business days • FREE on orders over £50</p>
+                                        </div>
+                                    </div>
+                                    <div class="shipping-option">
+                                        <i data-feather="zap"></i>
+                                        <div>
+                                            <strong>Express Delivery</strong>
+                                            <p>1-2 business days • £9.99</p>
+                                        </div>
+                                    </div>
+                                    <div class="shipping-option">
+                                        <i data-feather="clock"></i>
+                                        <div>
+                                            <strong>Next Day Delivery</strong>
+                                            <p>Order before 2 PM • £14.99</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="reviews-tab" class="tab-pane">
+                                <h4>Customer Reviews</h4>
+                                <div class="reviews-summary">
+                                    <div class="rating-breakdown">
+                                        <div class="overall-rating">
+                                            <span class="rating-number">4.2</span>
+                                            <div class="stars">
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star"></i>
+                                            </div>
+                                            <span>Based on 127 reviews</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="reviews-list">
+                                    <div class="review-item">
+                                        <div class="review-header">
+                                            <strong>Sarah M.</strong>
+                                            <div class="stars">
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star filled"></i>
+                                            </div>
+                                        </div>
+                                        <p>"Absolutely wonderful kit! Everything I needed for my recovery. The quality is exceptional and the packaging is beautiful."</p>
+                                        <span class="review-date">2 weeks ago</span>
+                                    </div>
+                                    
+                                    <div class="review-item">
+                                        <div class="review-header">
+                                            <strong>Emma L.</strong>
+                                            <div class="stars">
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star filled"></i>
+                                                <i data-feather="star" class="star"></i>
+                                            </div>
+                                        </div>
+                                        <p>"Great value for money. The herbal tea is particularly soothing. Would definitely recommend to other new moms."</p>
+                                        <span class="review-date">1 month ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2>You Might Also Like</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="loadProduct('baby-essentials')">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=300&h=300&fit=crop" alt="Baby Essentials Bundle">
+                    </div>
+                    <div class="product-info">
+                        <h3>Baby Essentials Bundle</h3>
+                        <p class="price">£65.99</p>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="loadProduct('comfort-wellness')">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=300&h=300&fit=crop" alt="Comfort & Wellness Set">
+                    </div>
+                    <div class="product-info">
+                        <h3>Comfort & Wellness Set</h3>
+                        <p class="price">£45.99</p>
+                    </div>
+                </div>
+                
+                <div class="product-card" onclick="loadProduct('nursing-support')">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=300&fit=crop" alt="Nursing Support Kit">
+                    </div>
+                    <div class="product-info">
+                        <h3>Nursing Support Kit</h3>
+                        <p class="price">£39.99</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-btn" onclick="toggleCart()">
+                <i data-feather="x"></i>
+            </button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <div class="empty-cart">
+                <i data-feather="shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <button class="btn btn-primary" onclick="window.location.href='index.html#products'; toggleCart();">Start Shopping</button>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total: £<span id="cartTotal">0.00</span></span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="goToCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- User Menu Dropdown -->
+    <div id="userMenu" class="user-menu">
+        <div class="user-menu-content">
+            <div class="user-menu-header">
+                <i data-feather="user"></i>
+                <span>My Account</span>
+            </div>
+            <div class="user-menu-items">
+                <a href="login.html" class="user-menu-item">
+                    <i data-feather="log-in"></i>
+                    <span>Login</span>
+                </a>
+                <a href="register.html" class="user-menu-item">
+                    <i data-feather="user-plus"></i>
+                    <span>Register</span>
+                </a>
+                <a href="profile.html" class="user-menu-item">
+                    <i data-feather="user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="orders.html" class="user-menu-item">
+                    <i data-feather="package"></i>
+                    <span>My Orders</span>
+                </a>
+                <div class="user-menu-divider"></div>
+                <a href="admin-login.html" class="user-menu-item">
+                    <i data-feather="shield"></i>
+                    <span>Admin Login</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- JavaScript -->
+    <script src="product-details.js"></script>
+    <script src="nav-auth.js"></script>
+    <script src="mobile-menu.js"></script>
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Initialize product details page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProductPage();
+        });
+    </script>
+</body>
+</html>

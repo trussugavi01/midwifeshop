@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - MidwifePlus Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        /* Admin Login Specific Styles */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-dark) 100%);
+            padding: 2rem;
+        }
+
+        .login-card {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: var(--radius-card);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            background: var(--brand-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-dark);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: var(--font-weight-bold);
+            color: var(--brand-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            position: relative;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: var(--font-weight-medium);
+            color: var(--brand-dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-button);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--bg-light);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(247, 201, 72, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #dc3545;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray-500);
+            padding: 0.25rem;
+        }
+
+        .password-toggle:hover {
+            color: var(--brand-primary);
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .forgot-password {
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            background: var(--brand-primary);
+            color: var(--brand-dark);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius-button);
+            font-size: 1rem;
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            background: var(--brand-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(247, 201, 72, 0.3);
+        }
+
+        .login-btn:disabled {
+            background: var(--gray-300);
+            color: var(--gray-500);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: var(--radius-button);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: var(--radius-button);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .back-to-website {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .back-link {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .back-link:hover {
+            color: var(--brand-primary);
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gray-300);
+            border-top: 2px solid var(--brand-dark);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 1rem;
+            }
+
+            .login-card {
+                padding: 2rem;
+            }
+
+            .login-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="logo.png" alt="MidwifePlus Logo" style="width: 80px; height: 80px; object-fit: contain;">
+            </div>
+            
+            <h1 class="login-title">Admin Login</h1>
+            <p class="login-subtitle">Access your MidwifePlus Shop dashboard</p>
+
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="admin@midwifeplus.com"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div style="position: relative;">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i data-feather="eye" id="passwordToggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password" onclick="showForgotPassword()">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <div class="loading-spinner" id="loadingSpinner"></div>
+                    <span id="loginBtnText">Sign In</span>
+                </button>
+            </form>
+
+            <div class="back-to-website">
+                <a href="index.html" class="back-link">
+                    <i data-feather="arrow-left"></i>
+                    <span>Back to Website</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Base URL - auto-detect path based on current location
+        const ADMIN_LOGIN_API = window.location.origin + (window.location.pathname.includes('/midwifeshop/') ? '/midwifeshop/api' : '/api');
+
+        // Admin Login JavaScript
+        class AdminLogin {
+            constructor() {
+                this.form = document.getElementById('loginForm');
+                this.emailInput = document.getElementById('email');
+                this.passwordInput = document.getElementById('password');
+                this.loginBtn = document.getElementById('loginBtn');
+                this.loginBtnText = document.getElementById('loginBtnText');
+                this.loadingSpinner = document.getElementById('loadingSpinner');
+                this.errorMessage = document.getElementById('errorMessage');
+                this.successMessage = document.getElementById('successMessage');
+                
+                this.init();
+            }
+
+            init() {
+                this.form.addEventListener('submit', this.handleLogin.bind(this));
+                this.checkExistingSession();
+                this.checkLoginMessage();
+            }
+
+            checkLoginMessage() {
+                const loginMessage = localStorage.getItem('loginMessage');
+                if (loginMessage) {
+                    if (loginMessage.includes('expired') || loginMessage.includes('logged out')) {
+                        this.showSuccess(loginMessage);
+                    } else {
+                        this.showError(loginMessage);
+                    }
+                    localStorage.removeItem('loginMessage');
+                }
+            }
+
+            async checkExistingSession() {
+                try {
+                    const response = await fetch(`${ADMIN_LOGIN_API}/admin-auth.php?action=check`, {
+                        credentials: 'include'
+                    });
+                    const data = await response.json();
+                    
+                    if (data.authenticated) {
+                        window.location.href = 'admin.html';
+                    }
+                } catch (error) {
+                    console.error('Session check failed:', error);
+                }
+            }
+
+            async handleLogin(event) {
+                event.preventDefault();
+                
+                const email = this.emailInput.value.trim();
+                const password = this.passwordInput.value;
+
+                // Clear previous messages
+                this.hideMessages();
+
+                // Validate inputs
+                if (!this.validateInputs(email, password)) {
+                    return;
+                }
+
+                // Show loading state
+                this.setLoading(true);
+
+                try {
+                    const response = await fetch(`${ADMIN_LOGIN_API}/admin-auth.php?action=login`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        credentials: 'include',
+                        body: JSON.stringify({ email, password })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok && data.success) {
+                        this.showSuccess('Login successful! Redirecting to dashboard...');
+                        setTimeout(() => {
+                            window.location.href = 'admin.html';
+                        }, 1000);
+                    } else {
+                        this.showError(data.error || 'Invalid email or password. Please try again.');
+                    }
+                } catch (error) {
+                    this.showError('Login failed. Please try again later.');
+                } finally {
+                    this.setLoading(false);
+                }
+            }
+
+            validateInputs(email, password) {
+                let isValid = true;
+
+                // Reset input styles
+                this.emailInput.classList.remove('error');
+                this.passwordInput.classList.remove('error');
+
+                // Validate email
+                if (!email || !this.isValidEmail(email)) {
+                    this.emailInput.classList.add('error');
+                    this.showError('Please enter a valid email address.');
+                    isValid = false;
+                }
+
+                // Validate password
+                if (!password || password.length < 6) {
+                    this.passwordInput.classList.add('error');
+                    if (isValid) { // Only show if email is valid
+                        this.showError('Password must be at least 6 characters long.');
+                    }
+                    isValid = false;
+                }
+
+                return isValid;
+            }
+
+            isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            setLoading(loading) {
+                if (loading) {
+                    this.loginBtn.disabled = true;
+                    this.loadingSpinner.style.display = 'inline-block';
+                    this.loginBtnText.textContent = 'Signing In...';
+                } else {
+                    this.loginBtn.disabled = false;
+                    this.loadingSpinner.style.display = 'none';
+                    this.loginBtnText.textContent = 'Sign In';
+                }
+            }
+
+            showError(message) {
+                this.errorMessage.textContent = message;
+                this.errorMessage.style.display = 'block';
+                this.successMessage.style.display = 'none';
+            }
+
+            showSuccess(message) {
+                this.successMessage.textContent = message;
+                this.successMessage.style.display = 'block';
+                this.errorMessage.style.display = 'none';
+            }
+
+            hideMessages() {
+                this.errorMessage.style.display = 'none';
+                this.successMessage.style.display = 'none';
+            }
+        }
+
+        // Password toggle functionality
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('passwordToggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.setAttribute('data-feather', 'eye-off');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.setAttribute('data-feather', 'eye');
+            }
+            
+            feather.replace();
+        }
+
+        // Forgot password functionality
+        function showForgotPassword() {
+            alert('Password reset functionality would be implemented here.\n\nFor demo purposes, use:\nEmail: admin@midwifeplus.com\nPassword: admin123');
+        }
+
+        // Initialize login system when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            new AdminLogin();
+            feather.replace();
+        });
+    </script>
+</body>
+</html>

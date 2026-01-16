@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - MidwifePlus Shop</title>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Stripe.js -->
+    <script src="https://js.stripe.com/v3/"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                <span class="brand-name">MidwifePlus Shop</span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button class="btn btn-primary">Shop Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Progress -->
+    <section class="checkout-progress">
+        <div class="container">
+            <div class="progress-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <span class="step-label">Cart</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step active">
+                    <div class="step-number">2</div>
+                    <span class="step-label">Shipping</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step active">
+                    <div class="step-number">3</div>
+                    <span class="step-label">Payment</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <span class="step-label">Confirmation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-layout">
+                <!-- Checkout Form -->
+                <div class="checkout-form">
+                    <form id="checkoutForm">
+                        <!-- Shipping Information -->
+                        <div class="form-section">
+                            <div class="section-header">
+                                <h2>Shipping Information</h2>
+                                <p>Where should we deliver your order?</p>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" class="form-input" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" class="form-input" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address" class="form-label">Street Address *</label>
+                                <input type="text" id="address" name="address" class="form-input" placeholder="123 Main Street" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city" class="form-label">City *</label>
+                                    <input type="text" id="city" name="city" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="postcode" class="form-label">Postcode *</label>
+                                    <input type="text" id="postcode" name="postcode" class="form-input" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="country" class="form-label">Country *</label>
+                                <select id="country" name="country" class="form-select" required>
+                                    <option value="">Select Country</option>
+                                    <option value="GB">United Kingdom</option>
+                                    <option value="IE">Ireland</option>
+                                    <option value="US">United States</option>
+                                    <option value="CA">Canada</option>
+                                    <option value="AU">Australia</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="saveAddress" name="saveAddress">
+                                    <span class="checkmark"></span>
+                                    Save this address for future orders
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Options -->
+                        <div class="form-section">
+                            <div class="section-header">
+                                <h2>Delivery Options</h2>
+                                <p>Choose your preferred delivery method</p>
+                            </div>
+
+                            <div class="delivery-options">
+                                <label class="delivery-option">
+                                    <input type="radio" name="delivery" value="standard" checked>
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-title">Standard Delivery</span>
+                                            <span class="option-price">£4.99</span>
+                                        </div>
+                                        <p class="option-description">3-5 business days</p>
+                                    </div>
+                                </label>
+
+                                <label class="delivery-option">
+                                    <input type="radio" name="delivery" value="express">
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-title">Express Delivery</span>
+                                            <span class="option-price">£9.99</span>
+                                        </div>
+                                        <p class="option-description">1-2 business days</p>
+                                    </div>
+                                </label>
+
+                                <label class="delivery-option">
+                                    <input type="radio" name="delivery" value="next-day">
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-title">Next Day Delivery</span>
+                                            <span class="option-price">£14.99</span>
+                                        </div>
+                                        <p class="option-description">Order before 2pm for next day delivery</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Payment Information -->
+                        <div class="form-section">
+                            <div class="section-header">
+                                <h2>Payment Information</h2>
+                                <p>Secure payment powered by Stripe</p>
+                            </div>
+
+                            <div class="stripe-badge">
+                                <i data-feather="credit-card"></i>
+                                <span>Pay securely with Credit or Debit Card</span>
+                            </div>
+
+                            <!-- Card Payment Form -->
+                            <div id="cardPayment" class="payment-form">
+                                <div class="form-group">
+                                    <label for="cardNumber" class="form-label">Card Number *</label>
+                                    <div id="card-number" class="stripe-element"></div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="cardExpiry" class="form-label">Expiry Date *</label>
+                                        <div id="card-expiry" class="stripe-element"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cardCvc" class="form-label">CVC *</label>
+                                        <div id="card-cvc" class="stripe-element"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cardName" class="form-label">Cardholder Name *</label>
+                                    <input type="text" id="cardName" name="cardName" class="form-input" required>
+                                </div>
+                            </div>
+
+                            <div class="security-info">
+                                <div class="security-badges">
+                                    <div class="security-badge">
+                                        <i data-feather="shield"></i>
+                                        <span>SSL Encrypted</span>
+                                    </div>
+                                    <div class="security-badge">
+                                        <i data-feather="lock"></i>
+                                        <span>Secure Payment</span>
+                                    </div>
+                                    <div class="security-badge">
+                                        <i data-feather="check-circle"></i>
+                                        <span>PCI Compliant</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Notes -->
+                        <div class="form-section">
+                            <div class="section-header">
+                                <h2>Order Notes (Optional)</h2>
+                                <p>Any special instructions for your order?</p>
+                            </div>
+
+                            <div class="form-group">
+                                <textarea id="orderNotes" name="orderNotes" class="form-textarea" rows="4" placeholder="Special delivery instructions, gift message, etc."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <div class="summary-card">
+                        <h3 class="summary-title">Order Summary</h3>
+                        
+                        <div class="summary-items" id="summaryItems">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+
+                        <div class="summary-calculations">
+                            <div class="calc-row">
+                                <span>Subtotal</span>
+                                <span id="subtotal">£0.00</span>
+                            </div>
+                            <div class="calc-row">
+                                <span>Shipping</span>
+                                <span id="shippingCost">£4.99</span>
+                            </div>
+                            <div class="calc-row">
+                                <span>Tax</span>
+                                <span id="tax">£0.00</span>
+                            </div>
+                            <div class="calc-row total">
+                                <span>Total</span>
+                                <span id="total">£0.00</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" form="checkoutForm" class="btn btn-primary btn-full btn-large" id="submitOrder">
+                            <i data-feather="credit-card"></i>
+                            Complete Order
+                        </button>
+
+                        <div class="trust-signals">
+                            <div class="trust-item">
+                                <i data-feather="shield"></i>
+                                <span>100% secure checkout</span>
+                            </div>
+                            <div class="trust-item">
+                                <i data-feather="mail"></i>
+                                <span>Email support available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                        <span class="footer-brand-name">MidwifePlus Shop</span>
+                    </div>
+                    <p class="footer-description">Gentle care delivered to your home. Supporting families through every step of their journey.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Baby Care</a></li>
+                        <li><a href="#" class="footer-link">Maternal Care</a></li>
+                        <li><a href="#" class="footer-link">Care Packages</a></li>
+                        <li><a href="#" class="footer-link">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+                        <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                        <li><a href="shipping.html" class="footer-link">Shipping Info</a></li>
+                        <li><a href="returns.html" class="footer-link">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MidwifePlus Shop. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i data-feather="facebook"></i></a>
+                    <a href="#" class="social-link"><i data-feather="instagram"></i></a>
+                    <a href="#" class="social-link"><i data-feather="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="checkout.js"></script>
+    <script src="mobile-menu.js"></script>
+    <script src="nav-auth.js"></script>
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+    </script>
+</body>
+</html>

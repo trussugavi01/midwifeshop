@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - MidwifePlus Shop</title>
+    <style>
+        /* Email-safe CSS with MidwifePlus Shop brand styling */
+        
+        /* Reset styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.6;
+            color: #3F3A36;
+            background-color: #FFF7E9;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Container */
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Header */
+        .email-header {
+            background-color: #1A1A1A;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo {
+            width: 40px;
+            height: 40px;
+            background-color: #F7C948;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .brand-name {
+            color: #FFFFFF;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        /* Hero Section */
+        .email-hero {
+            background: linear-gradient(135deg, #FFF7E9 0%, #FBF5E3 100%);
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #F7C948;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-title {
+            font-size: 28px;
+            font-weight: 900;
+            color: #1A1A1A;
+            margin-bottom: 10px;
+        }
+        
+        .hero-subtitle {
+            font-size: 16px;
+            color: #3F3A36;
+            margin-bottom: 0;
+        }
+        
+        /* Content */
+        .email-content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-bottom: 15px;
+        }
+        
+        /* Order Details */
+        .order-info {
+            background-color: #FBF5E3;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #E5E5E5;
+        }
+        
+        .order-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 18px;
+            color: #1A1A1A;
+            padding-top: 15px;
+            margin-top: 10px;
+            border-top: 2px solid #F7C948;
+        }
+        
+        .order-label {
+            color: #3F3A36;
+        }
+        
+        .order-value {
+            color: #F7C948;
+            font-weight: 600;
+        }
+        
+        /* Product Items */
+        .product-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #E5E5E5;
+        }
+        
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        
+        .product-image {
+            width: 60px;
+            height: 60px;
+            background-color: #FBF5E3;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .product-details {
+            flex: 1;
+        }
+        
+        .product-name {
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-bottom: 5px;
+        }
+        
+        .product-quantity {
+            color: #3F3A36;
+            font-size: 14px;
+        }
+        
+        .product-price {
+            color: #F7C948;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        /* Shipping Address */
+        .address-card {
+            background-color: #FFF7E9;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #F7C948;
+        }
+        
+        .address-title {
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-bottom: 10px;
+        }
+        
+        .address-text {
+            color: #3F3A36;
+            line-height: 1.5;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background-color: #F7C948;
+            color: #1A1A1A;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            text-align: center;
+            margin: 10px 5px;
+        }
+        
+        .btn-secondary {
+            background-color: #FFFFFF;
+            color: #F7C948;
+            border: 2px solid #F7C948;
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        /* Support Section */
+        .support-section {
+            background-color: #FBF5E3;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .support-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1A1A1A;
+            margin-bottom: 10px;
+        }
+        
+        .support-text {
+            color: #3F3A36;
+            margin-bottom: 20px;
+        }
+        
+        .support-contact {
+            color: #F7C948;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        .email-footer {
+            background-color: #1A1A1A;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            color: #A1A1A1;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        
+        .footer-link {
+            color: #F7C948;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+        
+        .social-links {
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #F7C948;
+            border-radius: 50%;
+            margin: 0 5px;
+            text-decoration: none;
+            color: #1A1A1A;
+            line-height: 40px;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                width: 100% !important;
+            }
+            
+            .email-header,
+            .email-content,
+            .email-footer {
+                padding: 20px !important;
+            }
+            
+            .hero-title {
+                font-size: 24px !important;
+            }
+            
+            .order-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .product-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .product-image {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="email-header">
+            <div class="logo-container">
+                <div class="logo">
+                    <span style="color: #1A1A1A; font-weight: 700;">M+</span>
+                </div>
+                <h1 class="brand-name">MidwifePlus Shop</h1>
+            </div>
+        </div>
+        
+        <!-- Hero Section -->
+        <div class="email-hero">
+            <div class="hero-icon">
+                <span style="color: #1A1A1A; font-size: 32px;">✓</span>
+            </div>
+            <h2 class="hero-title">Order Confirmed!</h2>
+            <p class="hero-subtitle">Thank you for your order. We're preparing your items with care.</p>
+        </div>
+        
+        <!-- Content -->
+        <div class="email-content">
+            <!-- Order Summary -->
+            <div class="section">
+                <h3 class="section-title">Order Summary</h3>
+                <div class="order-info">
+                    <div class="order-row">
+                        <span class="order-label">Order Number:</span>
+                        <span class="order-value">#ORDER_12345</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Order Date:</span>
+                        <span class="order-value">November 13, 2024</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Estimated Delivery:</span>
+                        <span class="order-value">November 16-18, 2024</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Items -->
+            <div class="section">
+                <h3 class="section-title">Your Items</h3>
+                
+                <div class="product-item">
+                    <div class="product-image">
+                        <span style="color: #F7C948; font-size: 24px;">🎁</span>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-name">New Mom Care Kit</div>
+                        <div class="product-quantity">Quantity: 1</div>
+                    </div>
+                    <div class="product-price">£89.99</div>
+                </div>
+                
+                <div class="product-item">
+                    <div class="product-image">
+                        <span style="color: #F7C948; font-size: 24px;">⭐</span>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-name">Baby Essentials Bundle</div>
+                        <div class="product-quantity">Quantity: 1</div>
+                    </div>
+                    <div class="product-price">£65.99</div>
+                </div>
+            </div>
+            
+            <!-- Order Total -->
+            <div class="section">
+                <div class="order-info">
+                    <div class="order-row">
+                        <span class="order-label">Subtotal:</span>
+                        <span class="order-value">£155.98</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Shipping:</span>
+                        <span class="order-value">£4.99</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Tax:</span>
+                        <span class="order-value">£31.20</span>
+                    </div>
+                    <div class="order-row">
+                        <span class="order-label">Total:</span>
+                        <span class="order-value">£192.17</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Shipping Address -->
+            <div class="section">
+                <h3 class="section-title">Shipping Address</h3>
+                <div class="address-card">
+                    <div class="address-title">Sarah Johnson</div>
+                    <div class="address-text">
+                        123 Oak Street<br>
+                        London, SW1A 1AA<br>
+                        United Kingdom<br>
+                        Phone: +44 7700 900123
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="btn-container">
+                <a href="#" class="btn">Track Your Order</a>
+                <a href="#" class="btn btn-secondary">View Order Details</a>
+            </div>
+            
+            <!-- Support Section -->
+            <div class="support-section">
+                <h3 class="support-title">Need Help?</h3>
+                <p class="support-text">
+                    Our caring team is here to support you every step of the way. 
+                    If you have any questions about your order, please don't hesitate to reach out.
+                </p>
+                <a href="mailto:support@midwifeplus.com" class="support-contact">support@midwifeplus.com</a>
+                <br>
+                <a href="tel:+441234567890" class="support-contact">+44 1234 567890</a>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="email-footer">
+            <p class="footer-text">
+                Thank you for choosing MidwifePlus Shop for your journey. 
+                We're honoured to be part of your special moments.
+            </p>
+            
+            <div class="footer-links">
+                <a href="#" class="footer-link">Track Order</a>
+                <a href="#" class="footer-link">Return Policy</a>
+                <a href="#" class="footer-link">Contact Us</a>
+                <a href="#" class="footer-link">Unsubscribe</a>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link">f</a>
+                <a href="#" class="social-link">t</a>
+                <a href="#" class="social-link">i</a>
+            </div>
+            
+            <p class="footer-text" style="margin-top: 20px; font-size: 12px;">
+                © 2024 MidwifePlus Shop. All rights reserved.<br>
+                123 Care Street, London, UK SW1A 1AA
+            </p>
+        </div>
+    </div>
+</body>
+</html>

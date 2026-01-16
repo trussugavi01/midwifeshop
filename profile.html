@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - MidwifePlus Shop</title>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                <span class="brand-name">MidwifePlus Shop</span>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#products" class="nav-link">Products</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-icon-btn" onclick="toggleCart()" title="Shopping Cart">
+                    <i data-feather="shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="nav-icon-btn" onclick="toggleUserMenu()" title="Account">
+                    <i data-feather="user"></i>
+                </button>
+                <div class="nav-user">
+                    <span class="user-greeting">Hello, <span id="userName">User</span></span>
+                    <button class="btn btn-outline" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-layout">
+                <!-- Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i data-feather="user" class="avatar-icon"></i>
+                        </div>
+                        <h3 class="profile-name" id="profileName">Loading...</h3>
+                        <p class="profile-email" id="profileEmail">Loading...</p>
+                    </div>
+
+                    <nav class="profile-nav">
+                        <button class="nav-item active" onclick="showSection('overview')">
+                            <i data-feather="home"></i>
+                            Overview
+                        </button>
+                        <button class="nav-item" onclick="showSection('orders')">
+                            <i data-feather="shopping-bag"></i>
+                            My Orders
+                        </button>
+                        <button class="nav-item" onclick="showSection('wishlist')">
+                            <i data-feather="heart"></i>
+                            Wishlist
+                        </button>
+                        <button class="nav-item" onclick="showSection('addresses')">
+                            <i data-feather="map-pin"></i>
+                            Addresses
+                        </button>
+                        <button class="nav-item" onclick="showSection('settings')">
+                            <i data-feather="settings"></i>
+                            Account Settings
+                        </button>
+                        <button class="nav-item" onclick="showSection('support')">
+                            <i data-feather="help-circle"></i>
+                            Support
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Main Content -->
+                <div class="profile-content">
+                    <!-- Overview Section -->
+                    <div id="overview" class="content-section active">
+                        <div class="section-header">
+                            <h2>Account Overview</h2>
+                            <p>Welcome back! Here's what's happening with your account.</p>
+                        </div>
+
+                        <div class="overview-grid">
+                            <div class="overview-card">
+                                <div class="card-icon">
+                                    <i data-feather="shopping-bag"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Recent Orders</h3>
+                                    <p class="card-number" id="orderCount">0</p>
+                                    <a href="#" class="card-link" onclick="showSection('orders')">View all orders</a>
+                                </div>
+                            </div>
+
+                            <div class="overview-card">
+                                <div class="card-icon">
+                                    <i data-feather="heart"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Wishlist Items</h3>
+                                    <p class="card-number" id="wishlistCount">0</p>
+                                    <a href="#" class="card-link" onclick="showSection('wishlist')">View wishlist</a>
+                                </div>
+                            </div>
+
+                            <div class="overview-card">
+                                <div class="card-icon">
+                                    <i data-feather="award"></i>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Loyalty Points</h3>
+                                    <p class="card-number">250</p>
+                                    <a href="#" class="card-link">Redeem points</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list" id="activityList">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i data-feather="user-plus"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Account created</strong></p>
+                                        <span class="activity-date" id="joinDate">Today</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Section -->
+                    <div id="orders" class="content-section">
+                        <div class="section-header">
+                            <h2>My Orders</h2>
+                            <p>Track and manage your orders</p>
+                        </div>
+
+                        <div class="orders-filter">
+                            <button class="filter-btn active" onclick="filterOrders('all')">All Orders</button>
+                            <button class="filter-btn" onclick="filterOrders('pending')">Pending</button>
+                            <button class="filter-btn" onclick="filterOrders('shipped')">Shipped</button>
+                            <button class="filter-btn" onclick="filterOrders('delivered')">Delivered</button>
+                        </div>
+
+                        <div class="orders-list" id="ordersList">
+                            <div class="empty-state">
+                                <i data-feather="shopping-bag" class="empty-icon"></i>
+                                <h3>No orders yet</h3>
+                                <p>When you place your first order, it will appear here.</p>
+                                <a href="index.html" class="btn btn-primary">Start Shopping</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wishlist Section -->
+                    <div id="wishlist" class="content-section">
+                        <div class="section-header">
+                            <h2>My Wishlist</h2>
+                            <p>Save your favourite products for later</p>
+                        </div>
+
+                        <div class="wishlist-grid" id="wishlistGrid">
+                            <div class="empty-state">
+                                <i data-feather="heart" class="empty-icon"></i>
+                                <h3>Your wishlist is empty</h3>
+                                <p>Add products you love to your wishlist to save them for later.</p>
+                                <a href="index.html" class="btn btn-primary">Browse Products</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Addresses Section -->
+                    <div id="addresses" class="content-section">
+                        <div class="section-header">
+                            <h2>Delivery Addresses</h2>
+                            <p>Manage your delivery addresses</p>
+                            <button class="btn btn-primary" onclick="addNewAddress()">
+                                <i data-feather="plus"></i>
+                                Add New Address
+                            </button>
+                        </div>
+
+                        <div class="addresses-grid" id="addressesGrid">
+                            <div class="empty-state">
+                                <i data-feather="map-pin" class="empty-icon"></i>
+                                <h3>No addresses saved</h3>
+                                <p>Add a delivery address to make checkout faster.</p>
+                                <button class="btn btn-primary" onclick="addNewAddress()">Add Address</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Section -->
+                    <div id="settings" class="content-section">
+                        <div class="section-header">
+                            <h2>Account Settings</h2>
+                            <p>Manage your account information and preferences</p>
+                        </div>
+
+                        <div class="settings-form">
+                            <form id="profileForm">
+                                <div class="form-section">
+                                    <h3>Personal Information</h3>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="editFirstName" class="form-label">First Name</label>
+                                            <input type="text" id="editFirstName" name="firstName" class="form-input" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="editLastName" class="form-label">Last Name</label>
+                                            <input type="text" id="editLastName" name="lastName" class="form-input" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editEmail" class="form-label">Email Address</label>
+                                        <input type="email" id="editEmail" name="email" class="form-input" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editPhone" class="form-label">Phone Number</label>
+                                        <input type="tel" id="editPhone" name="phone" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editDueDate" class="form-label">Expected Due Date</label>
+                                        <input type="date" id="editDueDate" name="dueDate" class="form-input">
+                                    </div>
+                                </div>
+
+                                <div class="form-section">
+                                    <h3>Preferences</h3>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="emailNotifications" name="emailNotifications">
+                                            <span class="checkmark"></span>
+                                            Receive email notifications about orders and updates
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="smsNotifications" name="smsNotifications">
+                                            <span class="checkmark"></span>
+                                            Receive SMS notifications for delivery updates
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="newsletter" name="newsletter">
+                                            <span class="checkmark"></span>
+                                            Subscribe to our newsletter for tips and offers
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                                </div>
+                            </form>
+
+                            <div class="form-section danger-zone">
+                                <h3>Danger Zone</h3>
+                                <p>These actions cannot be undone. Please be careful.</p>
+                                <div class="danger-actions">
+                                    <button class="btn btn-danger" onclick="changePassword()">Change Password</button>
+                                    <button class="btn btn-danger" onclick="deleteAccount()">Delete Account</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Support Section -->
+                    <div id="support" class="content-section">
+                        <div class="section-header">
+                            <h2>Support & Help</h2>
+                            <p>Get help with your account and orders</p>
+                        </div>
+
+                        <div class="support-grid">
+                            <div class="support-card">
+                                <div class="support-icon">
+                                    <i data-feather="message-circle"></i>
+                                </div>
+                                <h3>Live Chat</h3>
+                                <p>Chat with our support team for immediate assistance</p>
+                                <button class="btn btn-outline">Start Chat</button>
+                            </div>
+
+                            <div class="support-card">
+                                <div class="support-icon">
+                                    <i data-feather="mail"></i>
+                                </div>
+                                <h3>Email Support</h3>
+                                <p>Send us an email and we'll get back to you within 24 hours</p>
+                                <button class="btn btn-outline">Send Email</button>
+                            </div>
+
+                            <div class="support-card">
+                                <div class="support-icon">
+                                    <i data-feather="phone"></i>
+                                </div>
+                                <h3>Phone Support</h3>
+                                <p>Call us for urgent matters and immediate assistance</p>
+                                <button class="btn btn-outline">Call Now</button>
+                            </div>
+
+                            <div class="support-card">
+                                <div class="support-icon">
+                                    <i data-feather="book"></i>
+                                </div>
+                                <h3>Help Centre</h3>
+                                <p>Browse our comprehensive help articles and FAQs</p>
+                                <button class="btn btn-outline">Visit Help Centre</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                        <span class="footer-brand-name">MidwifePlus Shop</span>
+                    </div>
+                    <p class="footer-description">Gentle care delivered to your home. Supporting families through every step of their journey.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Baby Care</a></li>
+                        <li><a href="#" class="footer-link">Maternal Care</a></li>
+                        <li><a href="#" class="footer-link">Care Packages</a></li>
+                        <li><a href="#" class="footer-link">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+                        <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                        <li><a href="shipping.html" class="footer-link">Shipping Info</a></li>
+                        <li><a href="returns.html" class="footer-link">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MidwifePlus Shop. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i data-feather="facebook"></i></a>
+                    <a href="#" class="social-link"><i data-feather="instagram"></i></a>
+                    <a href="#" class="social-link"><i data-feather="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-btn" onclick="toggleCart()">
+                <i data-feather="x"></i>
+            </button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <div class="empty-cart">
+                <i data-feather="shopping-bag"></i>
+                <p>Your cart is empty</p>
+                <button class="btn btn-primary" onclick="window.location.href='index.html#products'; toggleCart();">Start Shopping</button>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-total">
+                <span>Total: £<span id="cartTotal">0.00</span></span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="goToCheckout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- User Menu Dropdown -->
+    <div id="userMenu" class="user-menu">
+        <div class="user-menu-content">
+            <div class="user-menu-header">
+                <i data-feather="user"></i>
+                <span>My Account</span>
+            </div>
+            <div class="user-menu-items">
+                <a href="profile.html" class="user-menu-item active">
+                    <i data-feather="user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="orders.html" class="user-menu-item">
+                    <i data-feather="package"></i>
+                    <span>My Orders</span>
+                </a>
+                <div class="user-menu-divider"></div>
+                <a href="#" class="user-menu-item" onclick="logout()">
+                    <i data-feather="log-out"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- JavaScript -->
+    <script src="auth.js"></script>
+    <script src="profile.js"></script>
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Cart functionality (basic implementation)
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartOverlay = document.getElementById('cartOverlay');
+            
+            cartSidebar.classList.toggle('active');
+            cartOverlay.classList.toggle('active');
+            document.body.style.overflow = cartSidebar.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        function toggleUserMenu() {
+            const userMenu = document.getElementById('userMenu');
+            if (userMenu) {
+                userMenu.classList.toggle('active');
+            }
+        }
+        
+        function updateCartBadge() {
+            const cartBadge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartBadge.textContent = totalItems;
+            cartBadge.style.display = totalItems > 0 ? 'block' : 'none';
+        }
+        
+        function goToCheckout() {
+            if (cart.length > 0) {
+                window.location.href = 'checkout.html';
+            }
+        }
+        
+        // Initialize cart badge
+        updateCartBadge();
+    </script>
+    <script src="nav-auth.js"></script>
+    <script src="mobile-menu.js"></script>
+</body>
+</html>

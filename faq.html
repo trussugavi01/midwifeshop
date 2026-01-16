@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - MidwifePlus Shop</title>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="support-pages.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                    <span class="brand-name">MidwifePlus Shop</span>
+                </a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html#products" class="nav-link">Products</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Frequently Asked Questions</h1>
+            <p class="page-subtitle">Find answers to common questions about our products and services.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="support-content">
+        <div class="container">
+            <div class="faq-container">
+                <!-- Orders & Payments -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">
+                        <i data-feather="shopping-bag"></i>
+                        Orders & Payments
+                    </h2>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How do I place an order?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Simply browse our products, add items to your cart, and proceed to checkout. You can checkout as a guest or create an account for faster future purchases and order tracking.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>What payment methods do you accept?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We accept all major credit and debit cards (Visa, Mastercard, American Express, Discover) powered by Stripe. All transactions are secured with SSL encryption and Stripe's industry-leading security.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Can I modify or cancel my order?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>You can modify or cancel your order within 1 hour of placing it. After that, orders enter our fulfillment process. Please contact us immediately at support@midwifeplus.shop if you need to make changes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Is my payment information secure?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes! We use Stripe for payment processing, which is PCI-DSS compliant. Your card details are never stored on our servers and all transactions are encrypted.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">
+                        <i data-feather="truck"></i>
+                        Shipping & Delivery
+                    </h2>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How long does delivery take?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Standard delivery takes 3-5 business days. Express delivery (1-2 business days) is available for an additional fee. Same-day delivery is available in select areas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Do you offer free shipping?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes! We offer free standard shipping on all orders over £50. Orders under £50 have a flat shipping rate of £4.99.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How can I track my order?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Once your order ships, you'll receive an email with a tracking number. You can also track your order by logging into your account and viewing your order history.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Returns -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">
+                        <i data-feather="refresh-cw"></i>
+                        Returns & Refunds
+                    </h2>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>What is your return policy?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We offer a 30-day return policy for unused items in original packaging. Some items like opened skincare products cannot be returned for hygiene reasons. See our <a href="returns.html">Returns page</a> for full details.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How do I return an item?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Contact our support team to initiate a return. We'll provide a prepaid shipping label and instructions. Once we receive and inspect the item, your refund will be processed within 5-7 business days.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>When will I receive my refund?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Refunds are processed within 5-7 business days of receiving your returned item. The refund will be credited to your original payment method. Bank processing times may vary.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">
+                        <i data-feather="package"></i>
+                        Products
+                    </h2>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Are your products safe for babies?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>All our baby products are dermatologically tested, hypoallergenic, and free from harsh chemicals. We carefully select products that meet the highest safety standards for newborns and infants.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Do you offer gift wrapping?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes! We offer beautiful gift wrapping for £3.99 per item. You can add a personalised message card as well. Select the gift wrapping option during checkout.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Can I get product recommendations?</span>
+                            <i data-feather="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Absolutely! Contact our team and we'll help you choose the perfect products based on your needs. We also offer curated care packages for different stages of pregnancy and baby development.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Still Have Questions -->
+            <div class="faq-contact-cta">
+                <h3>Still have questions?</h3>
+                <p>Can't find what you're looking for? Our support team is here to help.</p>
+                <a href="contact.html" class="btn btn-primary">
+                    <i data-feather="message-circle"></i>
+                    Contact Support
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                        <span class="footer-brand-name">MidwifePlus Shop</span>
+                    </div>
+                    <p class="footer-description">Gentle care delivered to your home. Supporting families through every step of their journey.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#products" class="footer-link">Baby Care</a></li>
+                        <li><a href="index.html#products" class="footer-link">Maternal Care</a></li>
+                        <li><a href="index.html#products" class="footer-link">Care Packages</a></li>
+                        <li><a href="index.html#products" class="footer-link">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+                        <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                        <li><a href="shipping.html" class="footer-link">Shipping Info</a></li>
+                        <li><a href="returns.html" class="footer-link">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MidwifePlus Shop. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i data-feather="facebook"></i></a>
+                    <a href="#" class="social-link"><i data-feather="instagram"></i></a>
+                    <a href="#" class="social-link"><i data-feather="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="nav-auth.js"></script>
+    <script src="mobile-menu.js"></script>
+    <script>
+        feather.replace();
+        
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

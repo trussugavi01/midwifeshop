@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Test</h1>
+    <button onclick="testAuthCheck()">Test Auth Check</button>
+    <button onclick="testAdminCheck()">Test Admin Check</button>
+    <pre id="output"></pre>
+
+    <script>
+        const API_BASE = window.location.origin + '/midwifeshop/api';
+        const output = document.getElementById('output');
+
+        async function testAuthCheck() {
+            try {
+                output.textContent = 'Testing auth check...\n';
+                const response = await fetch(`${API_BASE}/auth.php?action=check`, {
+                    credentials: 'include'
+                });
+                
+                output.textContent += `Status: ${response.status}\n`;
+                output.textContent += `Content-Type: ${response.headers.get('content-type')}\n\n`;
+                
+                const text = await response.text();
+                output.textContent += `Raw Response:\n${text}\n\n`;
+                
+                try {
+                    const data = JSON.parse(text);
+                    output.textContent += `Parsed JSON:\n${JSON.stringify(data, null, 2)}`;
+                } catch (e) {
+                    output.textContent += `JSON Parse Error: ${e.message}`;
+                }
+            } catch (error) {
+                output.textContent += `Fetch Error: ${error.message}`;
+            }
+        }
+
+        async function testAdminCheck() {
+            try {
+                output.textContent = 'Testing admin check...\n';
+                const response = await fetch(`${API_BASE}/admin-auth.php?action=check`, {
+                    credentials: 'include'
+                });
+                
+                output.textContent += `Status: ${response.status}\n`;
+                output.textContent += `Content-Type: ${response.headers.get('content-type')}\n\n`;
+                
+                const text = await response.text();
+                output.textContent += `Raw Response:\n${text}\n\n`;
+                
+                try {
+                    const data = JSON.parse(text);
+                    output.textContent += `Parsed JSON:\n${JSON.stringify(data, null, 2)}`;
+                } catch (e) {
+                    output.textContent += `JSON Parse Error: ${e.message}`;
+                }
+            } catch (error) {
+                output.textContent += `Fetch Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

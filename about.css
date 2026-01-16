@@ -1,0 +1,439 @@
+/* About Page Styles */
+
+/* Hero Section */
+.about-hero {
+    background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-beige) 100%);
+    padding: 100px 0 80px;
+    text-align: center;
+}
+
+.about-hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-hero-title {
+    font-size: 3.25rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--brand-dark);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.about-hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--brand-text);
+    line-height: 1.7;
+}
+
+/* Section Label */
+.section-label {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--brand-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+/* Our Story Section */
+.about-story {
+    padding: 100px 0;
+    background: var(--bg-light);
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.story-content h2 {
+    font-size: 2.5rem;
+    color: var(--brand-dark);
+    margin-bottom: 1.5rem;
+}
+
+.story-content p {
+    font-size: 1.1rem;
+    color: var(--brand-text);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+}
+
+.story-image-placeholder {
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);
+    border-radius: var(--radius-card);
+    padding: 4rem;
+    text-align: center;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(247, 201, 72, 0.25);
+}
+
+.story-image-placeholder svg {
+    width: 80px;
+    height: 80px;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.story-image-placeholder span {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--brand-dark);
+}
+
+/* Values Section */
+.about-values {
+    padding: 100px 0;
+    background: var(--bg-cream);
+}
+
+.values-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+}
+
+.values-header h2 {
+    font-size: 2.5rem;
+    color: var(--brand-dark);
+    margin-bottom: 1rem;
+}
+
+.values-header p {
+    font-size: 1.1rem;
+    color: var(--brand-text);
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.value-card {
+    background: var(--bg-light);
+    padding: 2.5rem;
+    border-radius: var(--radius-card);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-medium);
+}
+
+.value-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.value-icon svg {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+.value-card h3 {
+    font-size: 1.25rem;
+    color: var(--brand-dark);
+    margin-bottom: 0.75rem;
+}
+
+.value-card p {
+    color: var(--brand-text);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* Why Choose Us Section */
+.about-why {
+    padding: 100px 0;
+    background: var(--bg-light);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.why-content h2 {
+    font-size: 2.5rem;
+    color: var(--brand-dark);
+    margin-bottom: 1rem;
+}
+
+.why-content > p {
+    font-size: 1.1rem;
+    color: var(--brand-text);
+    margin-bottom: 2rem;
+}
+
+.why-list {
+    list-style: none;
+}
+
+.why-list li {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+}
+
+.why-list li > svg {
+    width: 24px;
+    height: 24px;
+    color: #22c55e;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.why-list li div strong {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--brand-dark);
+    margin-bottom: 0.25rem;
+}
+
+.why-list li div span {
+    color: var(--brand-text);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.why-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.stat-card {
+    background: var(--bg-cream);
+    padding: 2rem;
+    border-radius: var(--radius-card);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: scale(1.05);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--brand-primary);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    color: var(--brand-text);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Promise Section */
+.about-promise {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #fef9f3 0%, #fdf2e9 100%);
+}
+
+.promise-content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.promise-content > svg {
+    width: 60px;
+    height: 60px;
+    color: var(--brand-primary);
+    margin-bottom: 1.5rem;
+}
+
+.promise-content h2 {
+    font-size: 2.5rem;
+    color: var(--brand-dark);
+    margin-bottom: 1.5rem;
+}
+
+.promise-content p {
+    font-size: 1.15rem;
+    color: var(--brand-text);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+}
+
+.promise-content .btn {
+    margin-top: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.promise-content .btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-lg {
+    padding: 16px 32px;
+    font-size: 1.1rem;
+}
+
+/* CTA Section */
+.about-cta {
+    padding: 80px 0;
+    background: var(--bg-light);
+}
+
+.cta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.cta-card {
+    background: var(--bg-cream);
+    padding: 3rem;
+    border-radius: var(--radius-card);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.cta-card:hover {
+    transform: translateY(-4px);
+}
+
+.cta-card > svg {
+    width: 48px;
+    height: 48px;
+    color: var(--brand-primary);
+    margin-bottom: 1.25rem;
+}
+
+.cta-card h3 {
+    font-size: 1.5rem;
+    color: var(--brand-dark);
+    margin-bottom: 0.75rem;
+}
+
+.cta-card p {
+    color: var(--brand-text);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .story-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .story-image-placeholder {
+        min-height: 300px;
+    }
+    
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .why-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .why-stats {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero {
+        padding: 80px 0 60px;
+    }
+    
+    .about-hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .about-hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .about-story,
+    .about-values,
+    .about-why,
+    .about-promise {
+        padding: 60px 0;
+    }
+    
+    .story-content h2,
+    .values-header h2,
+    .why-content h2,
+    .promise-content h2 {
+        font-size: 2rem;
+    }
+    
+    .values-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .cta-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-cta {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero-title {
+        font-size: 2rem;
+    }
+    
+    .story-content h2,
+    .values-header h2,
+    .why-content h2,
+    .promise-content h2 {
+        font-size: 1.75rem;
+    }
+    
+    .value-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .why-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .cta-card {
+        padding: 2rem 1.5rem;
+    }
+}

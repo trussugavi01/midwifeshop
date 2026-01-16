@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Mom Care Kit - MidwifePlus Shop</title>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="product-detail.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                <span class="brand-name">MidwifePlus Shop</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <div class="nav-actions">
+                    <button class="nav-icon-btn" onclick="toggleCart()">
+                        <i data-feather="shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="nav-icon-btn" onclick="toggleAccount()">
+                        <i data-feather="user"></i>
+                    </button>
+                    <button class="btn btn-primary">Shop Now</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-nav">
+                <a href="index.html" class="breadcrumb-link">Home</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="#" class="breadcrumb-link">Products</a>
+                <span class="breadcrumb-separator">/</span>
+                <a href="#" class="breadcrumb-link">Maternal Care</a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-current">New Mom Care Kit</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Detail -->
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-layout">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <div class="image-placeholder">
+                            <i data-feather="gift" class="main-product-icon"></i>
+                        </div>
+                    </div>
+                    <div class="thumbnail-images">
+                        <div class="thumbnail active">
+                            <i data-feather="gift" class="thumb-icon"></i>
+                        </div>
+                        <div class="thumbnail">
+                            <i data-feather="heart" class="thumb-icon"></i>
+                        </div>
+                        <div class="thumbnail">
+                            <i data-feather="star" class="thumb-icon"></i>
+                        </div>
+                        <div class="thumbnail">
+                            <i data-feather="package" class="thumb-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <div class="product-badges">
+                        <span class="badge badge-bestseller">Bestseller</span>
+                        <span class="badge badge-new">New</span>
+                    </div>
+                    
+                    <h1 class="product-title">New Mom Care Kit</h1>
+                    
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i data-feather="star" class="star filled"></i>
+                            <i data-feather="star" class="star filled"></i>
+                            <i data-feather="star" class="star filled"></i>
+                            <i data-feather="star" class="star filled"></i>
+                            <i data-feather="star" class="star filled"></i>
+                        </div>
+                        <span class="rating-text">(127 reviews)</span>
+                    </div>
+
+                    <div class="product-price">
+                        <span class="current-price">£89.99</span>
+                        <span class="original-price">£119.99</span>
+                        <span class="discount">Save 25%</span>
+                    </div>
+
+                    <div class="product-description">
+                        <p>Everything you need for postpartum recovery and comfort. This carefully curated kit includes gentle, natural products chosen specifically to support new mothers during their recovery journey.</p>
+                    </div>
+
+                    <div class="product-features">
+                        <h3>What's Included:</h3>
+                        <ul class="features-list">
+                            <li><i data-feather="check" class="check-icon"></i>Organic healing balm (50ml)</li>
+                            <li><i data-feather="check" class="check-icon"></i>Comfort tea blend (100g)</li>
+                            <li><i data-feather="check" class="check-icon"></i>Soft bamboo nursing pads (6 pack)</li>
+                            <li><i data-feather="check" class="check-icon"></i>Gentle body wash (250ml)</li>
+                            <li><i data-feather="check" class="check-icon"></i>Recovery guide booklet</li>
+                            <li><i data-feather="check" class="check-icon"></i>Luxury gift packaging</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label class="option-label">Quantity:</label>
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="decreaseQuantity()">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                                <button class="qty-btn" onclick="increaseQuantity()">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-large" onclick="addToCart()">
+                            <i data-feather="shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="buyNow()">
+                            Buy Now
+                        </button>
+                        <button class="btn-icon" onclick="toggleWishlist()">
+                            <i data-feather="heart" id="wishlistIcon"></i>
+                        </button>
+                    </div>
+
+                    <div class="product-guarantees">
+                        <div class="guarantee-item">
+                            <i data-feather="truck" class="guarantee-icon"></i>
+                            <div class="guarantee-text">
+                                <strong>Free Delivery</strong>
+                                <span>On orders over £50</span>
+                            </div>
+                        </div>
+                        <div class="guarantee-item">
+                            <i data-feather="refresh-cw" class="guarantee-icon"></i>
+                            <div class="guarantee-text">
+                                <strong>30-Day Returns</strong>
+                                <span>Hassle-free returns</span>
+                            </div>
+                        </div>
+                        <div class="guarantee-item">
+                            <i data-feather="shield" class="guarantee-icon"></i>
+                            <div class="guarantee-text">
+                                <strong>Quality Guarantee</strong>
+                                <span>Certified products</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Tabs -->
+    <section class="product-tabs">
+        <div class="container">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="showTab('description')">Description</button>
+                <button class="tab-btn" onclick="showTab('ingredients')">Ingredients</button>
+                <button class="tab-btn" onclick="showTab('reviews')">Reviews (127)</button>
+                <button class="tab-btn" onclick="showTab('shipping')">Shipping & Returns</button>
+            </div>
+
+            <div class="tabs-content">
+                <div id="description" class="tab-content active">
+                    <h3>Product Description</h3>
+                    <p>Our New Mom Care Kit has been thoughtfully designed by certified midwives to provide comprehensive support during the postpartum period. Each product has been carefully selected for its gentle, natural properties and proven effectiveness in supporting recovery and comfort.</p>
+                    
+                    <h4>Perfect for:</h4>
+                    <ul>
+                        <li>New mothers in their first 6 weeks postpartum</li>
+                        <li>Gift giving for baby showers or new arrivals</li>
+                        <li>Anyone seeking natural, gentle recovery products</li>
+                    </ul>
+
+                    <h4>Why Choose Our Care Kit:</h4>
+                    <p>All products are sourced from trusted suppliers who share our commitment to quality and safety. We believe in supporting mothers with products that are not only effective but also safe for both mother and baby during breastfeeding.</p>
+                </div>
+
+                <div id="ingredients" class="tab-content">
+                    <h3>Natural Ingredients</h3>
+                    <div class="ingredient-section">
+                        <h4>Organic Healing Balm:</h4>
+                        <p>Calendula extract, coconut oil, shea butter, vitamin E, lavender essential oil</p>
+                    </div>
+                    <div class="ingredient-section">
+                        <h4>Comfort Tea Blend:</h4>
+                        <p>Organic chamomile, red raspberry leaf, nettle, rose hips, lemon balm</p>
+                    </div>
+                    <div class="ingredient-section">
+                        <h4>Gentle Body Wash:</h4>
+                        <p>Aloe vera, oat extract, coconut-derived cleansers, vitamin B5, natural fragrance</p>
+                    </div>
+                    <p class="ingredient-note"><strong>Note:</strong> All ingredients are organic where possible and free from harsh chemicals, parabens, and sulfates.</p>
+                </div>
+
+                <div id="reviews" class="tab-content">
+                    <h3>Customer Reviews</h3>
+                    <div class="reviews-summary">
+                        <div class="rating-breakdown">
+                            <div class="overall-rating">
+                                <span class="rating-number">4.9</span>
+                                <div class="stars">
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                </div>
+                                <span class="rating-count">Based on 127 reviews</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reviews-list">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <strong>Sarah M.</strong>
+                                    <span class="review-date">2 weeks ago</span>
+                                </div>
+                                <div class="review-rating">
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">"This kit was a lifesaver during my recovery. The healing balm worked wonders, and the tea was so soothing. Beautiful packaging too - perfect as a gift!"</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <strong>Emma L.</strong>
+                                    <span class="review-date">1 month ago</span>
+                                </div>
+                                <div class="review-rating">
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                    <i data-feather="star" class="star filled"></i>
+                                </div>
+                            </div>
+                            <p class="review-text">"Excellent quality products. I loved that everything was natural and gentle. The nursing pads are incredibly soft and the body wash smells amazing."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="shipping" class="tab-content">
+                    <h3>Shipping & Returns</h3>
+                    
+                    <div class="shipping-section">
+                        <h4>Delivery Options:</h4>
+                        <ul>
+                            <li><strong>Standard Delivery (3-5 days):</strong> £4.99 (Free on orders over £50)</li>
+                            <li><strong>Express Delivery (1-2 days):</strong> £9.99</li>
+                            <li><strong>Next Day Delivery:</strong> £14.99 (Order before 2pm)</li>
+                        </ul>
+                    </div>
+
+                    <div class="returns-section">
+                        <h4>Returns Policy:</h4>
+                        <p>We offer a 30-day return policy for unopened products in their original packaging. If you're not completely satisfied with your purchase, please contact our customer service team.</p>
+                        
+                        <h4>How to Return:</h4>
+                        <ol>
+                            <li>Contact us within 30 days of delivery</li>
+                            <li>We'll provide a prepaid return label</li>
+                            <li>Package items securely in original packaging</li>
+                            <li>Refund processed within 5-7 business days</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">You Might Also Like</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <i data-feather="star" class="product-icon"></i>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Baby Essentials Bundle</h3>
+                        <div class="product-price">£65.99</div>
+                        <button class="btn btn-primary btn-small">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <i data-feather="sun" class="product-icon"></i>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Comfort & Wellness Set</h3>
+                        <div class="product-price">£45.99</div>
+                        <button class="btn btn-primary btn-small">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder">
+                            <i data-feather="heart" class="product-icon"></i>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Nursing Support Kit</h3>
+                        <div class="product-price">£39.99</div>
+                        <button class="btn btn-primary btn-small">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="logo.png" alt="MidwifePlus Shop Logo" class="logo">
+                        <span class="footer-brand-name">MidwifePlus Shop</span>
+                    </div>
+                    <p class="footer-description">Gentle care delivered to your home. Supporting families through every step of their journey.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Baby Care</a></li>
+                        <li><a href="#" class="footer-link">Maternal Care</a></li>
+                        <li><a href="#" class="footer-link">Care Packages</a></li>
+                        <li><a href="#" class="footer-link">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+                        <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                        <li><a href="shipping.html" class="footer-link">Shipping Info</a></li>
+                        <li><a href="returns.html" class="footer-link">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2024 MidwifePlus Shop. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i data-feather="facebook"></i></a>
+                    <a href="#" class="social-link"><i data-feather="instagram"></i></a>
+                    <a href="#" class="social-link"><i data-feather="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-btn" onclick="toggleCart()">
+                <i data-feather="x"></i>
+            </button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: £<span id="cartTotal">0.00</span></strong>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="goToCheckout()">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <!-- JavaScript -->
+    <script src="product-detail.js"></script>
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+    </script>
+</body>
+</html>

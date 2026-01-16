@@ -1,0 +1,39 @@
+# PHP
+*.log
+*.cache
+
+# Database
+*.sql
+*.sqlite
+*.db
+
+# Configuration files with sensitive data
+config/database.php
+
+# Uploads and user-generated content
+uploads/*
+!uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Node modules (if any)
+node_modules/
+
+# Environment files
+.env
+.env.local
